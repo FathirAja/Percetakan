@@ -12,7 +12,7 @@
         </div>
 
         <div class="flex items-center justify-center p-6 sm:p-10">
-            <div class="w-full max-w-[420px] bg-white border border-[#E5E5E5] rounded-2xl p-8 space-y-6">
+            <div class="w-full max-w-[420px] bg-white border border-[#E5E5E5] rounded-xl p-8 space-y-6">
                 <div>
                     <h1 class="text-2xl font-bold text-[#212121]">Masuk</h1>
                     <p class="text-sm text-[#757575] mt-1">Masuk untuk melanjutkan pesananmu</p>

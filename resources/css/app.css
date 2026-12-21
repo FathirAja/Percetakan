@@ -6,7 +6,7 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
     --color-brand: #EE4D2D;
     --color-brand-hover: #D73B1C;
     --color-brand-soft: #FFF1EC;
@@ -17,6 +17,39 @@
     --color-wa-bg: #DCFCE7;
     --color-wa-ink: #15803D;
     --color-wa-border: #BBF7D0;
+}
+
+button, a, select, summary, label { cursor: pointer; }
+
+:focus-visible {
+    outline: 3px solid #F44336;
+    outline-offset: 2px;
+}
+
+/* Keep browser search-history autofill aligned with the dark header. */
+header input:-webkit-autofill,
+header input:-webkit-autofill:hover,
+header input:-webkit-autofill:focus,
+header input:-webkit-autofill:active {
+    -webkit-text-fill-color: #212121 !important;
+    caret-color: #212121;
+    color: #212121 !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+header input::selection {
+    color: #FFFFFF;
+    background: #F44336;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 .no-scrollbar::-webkit-scrollbar {

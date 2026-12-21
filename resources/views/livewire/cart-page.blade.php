@@ -6,7 +6,7 @@
     @endif
 
     @if(empty($summary['items']))
-        <div class="bg-white border border-[#E5E5E5] rounded-2xl p-12 text-center space-y-4">
+        <div class="bg-white border border-[#E5E5E5] rounded-xl p-12 text-center space-y-4">
             <div class="text-lg font-bold text-[#212121]">Keranjang belanja masih kosong</div>
             <p class="text-sm text-[#757575]">Pilih produk cetak, atur spesifikasi dan jumlah, lalu unggah file desainmu.</p>
             <a href="{{ route('catalog') }}" class="inline-flex h-11 px-6 rounded-xl bg-[#EE4D2D] text-white text-sm font-semibold items-center">
@@ -18,7 +18,7 @@
             {{-- Cart Items --}}
             <div class="lg:col-span-8 space-y-4">
                 @foreach($summary['items'] as $item)
-                    <div class="bg-white border border-[#E5E5E5] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4">
+                    <div class="bg-white border border-[#E5E5E5] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4">
                         <img src="{{ $item['product']->firstImageUrl() }}" alt="{{ $item['product']->name }}"
                             class="w-20 h-20 rounded-xl object-cover border border-[#E5E5E5] shrink-0">
 
@@ -92,7 +92,7 @@
             </div>
 
             {{-- Summary Card --}}
-            <aside class="lg:col-span-4 bg-white border border-[#E5E5E5] rounded-2xl p-5 space-y-4 lg:sticky lg:top-24">
+            <aside class="lg:col-span-4 bg-white border border-[#E5E5E5] rounded-xl p-5 space-y-4 lg:sticky lg:top-24">
                 <h2 class="text-base font-bold text-[#212121]">Ringkasan Belanja</h2>
 
                 {{-- Voucher Input + Applied Chip --}}

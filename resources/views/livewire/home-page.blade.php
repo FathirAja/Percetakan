@@ -1,25 +1,33 @@
 <div>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    {{-- HERO — dark panel + image --}}
-    <section class="relative bg-[#0F172A] rounded-2xl overflow-hidden"
+    {{-- HERO: dark charcoal anchors the storefront while red marks the buying action. --}}
+    <section class="relative bg-[#383D48] rounded-xl overflow-hidden border-b-4 border-[#F44336] shadow-[0_12px_30px_rgba(56,61,72,0.18)]"
         x-data="{
             i: 0, n: {{ $heroSlides->count() }}, t: null,
-            go(k) { this.i = k; this.stop(); this.start() },
-            start() { if (this.n > 1) this.t = setInterval(() => this.i = (this.i + 1) % this.n, 5000) },
-            stop() { clearInterval(this.t); this.t = null }
+            go(k) { this.i = k },
+            start() {
+                if (this.n < 2 || this.t) return;
+                this.t = setInterval(() => { this.i = (this.i + 1) % this.n }, 3000);
+            },
+            stop() { clearInterval(this.t); this.t = null },
+            init() {
+                this.start();
+                this.$el.addEventListener('alpine:destroy', () => this.stop(), { once: true });
+            }
         }"
-        x-init="start()" @mouseenter="stop()" @mouseleave="start()">
+        x-init="init()">
+
         <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
             <div class="lg:col-span-6 p-6 sm:p-10 space-y-4">
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EE4D2D] text-white text-[11px] font-bold tracking-wide">
-                    Promo Cetak UMKM
+                <span class="inline-flex items-center px-3 py-1 rounded-md bg-[#F44336] text-white text-[11px] font-bold tracking-wide">
+                    Cetak untuk bisnis yang bergerak
                 </span>
                 <h1 class="text-[26px] sm:text-[38px] font-bold text-white leading-[1.15] tracking-tight">
-                    Cetak Stiker &amp;<br>Kemasan Kilat,<br>Selesai 24 Jam
+                    Ide siap cetak,<br>langsung jadi<br>produk jualan
                 </h1>
                 <p class="text-sm text-[#CBD5E1] leading-relaxed max-w-md">
-                    Harga transparan tanpa minimum ribet. Kirim file siap cetak dan pantau progres produksi langsung di HP Anda.
+                    Dari stiker sampai kartu nama, pilih bahan, jumlah, dan finishing dengan harga yang jelas. Pesan tanpa bolak-balik chat.
                 </p>
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <a href="{{ route('catalog') }}"
@@ -37,11 +45,12 @@
 
             <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[340px] relative">
                 @foreach($heroSlides as $idx => $src)
-                    <img src="{{ $src }}" alt="Contoh hasil cetak ForIT"
+                    <img src="{{ $src }}" alt="Contoh hasil cetak ForIT" width="800" height="600"
+                         @if($idx === 0) fetchpriority="high" @else loading="lazy" @endif
                         x-show="i === {{ $idx }}" x-transition.opacity.duration.500ms
                         class="absolute inset-0 w-full h-full object-cover object-center">
                 @endforeach
-                <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0F172A]/20 to-transparent lg:block hidden"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#383D48] via-[#383D48]/25 to-transparent lg:block hidden"></div>
             </div>
         </div>
 
@@ -56,7 +65,7 @@
         @endif
     </section>
 
-    {{-- TRUST BADGES --}}
+    {{-- SERVICE PROMISES: concrete buying signals, not decorative statistics. --}}
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         @foreach([
             ['Kualitas Terjamin', 'Cetak ulang gratis jika hasil meleset', 'bg-[#DCFCE7] text-[#16A34A]', 'check'],
@@ -64,7 +73,7 @@
             ['Mudah & Cepat', 'Upload file langsung, selesai 1 hari', 'bg-[#E0E7FF] text-[#4F46E5]', 'bolt'],
             ['Kirim Seluruh Indonesia', 'JNE, J&amp;T, GoSend, dan kurir lainnya', 'bg-[#FFEDD5] text-[#EA580C]', 'truck'],
         ] as [$title, $sub, $tone, $icon])
-            <div class="bg-white border border-[#E5E5E5] rounded-xl px-4 py-3.5 flex items-center gap-3">
+            <div class="bg-white border border-[#D4D7D4] rounded-lg px-4 py-3.5 flex items-center gap-3 shadow-[0_2px_8px_rgba(56,61,72,0.04)]">
                 <span class="w-9 h-9 rounded-lg {{ $tone }} flex items-center justify-center shrink-0">
                     @if($icon === 'check')
                         <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6 2A9.6 9.6 0 1112 2.4 9.6 9.6 0 0120.6 12z"/></svg>
@@ -85,7 +94,7 @@
     </section>
 
     {{-- KATEGORI PRODUK — panel + scroll strip + progress line --}}
-    <section class="bg-white border border-[#E5E5E5] rounded-2xl p-5 space-y-4"
+    <section class="bg-white border border-[#D4D7D4] rounded-xl p-5 space-y-4 shadow-[0_3px_14px_rgba(56,61,72,0.05)]"
         x-data="{
             progress: 0, thumbW: 100,
             update() {
@@ -119,7 +128,7 @@
     </section>
 
     {{-- PRODUK TERLARIS — panel --}}
-    <section class="bg-white border border-[#E5E5E5] rounded-2xl p-5 space-y-4">
+    <section class="bg-white border border-[#D4D7D4] rounded-xl p-5 space-y-4 shadow-[0_3px_14px_rgba(56,61,72,0.05)]">
         <div class="flex items-end justify-between gap-3">
             <div>
                 <h2 class="text-xl font-bold text-[#212121]">Produk Terlaris</h2>
@@ -145,7 +154,7 @@
         </div>
         <a href="https://wa.me/{{ config('forit.sales_wa') }}?text={{ urlencode('Halo ForIT, saya mau minta penawaran korporat / ukuran custom.') }}"
             target="_blank" rel="noopener"
-            class="h-10 px-5 rounded-lg bg-[#DCFCE7] hover:bg-[#C9F5D8] text-[#15803D] text-sm font-semibold inline-flex items-center gap-2 shrink-0 self-start md:self-auto">
+            class="h-10 px-5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0 self-start md:self-auto">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.03 2a9.97 9.97 0 00-8.49 15.22L2 22l4.9-1.48A9.97 9.97 0 1012.03 2z"/></svg>
             Hubungi via WhatsApp
         </a>

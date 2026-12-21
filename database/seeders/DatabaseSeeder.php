@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
             [
                 'category_id' => $categories['stiker']->id,
                 'name' => 'Stiker Vinyl Die Cut Anti Air',
+                'images' => ['/images/products/image.png'],
                 'unit' => 'lembar',
                 'description' => "Stiker Vinyl Die Cut ForIT dicetak menggunakan tinta eco-solvent resolusi tinggi sehingga warna lebih pekat, tahan gores, dan tidak luntur saat terkena air atau dimasukkan ke dalam lemari pendingin.\n\nSetiap lembar dipotong putus (die-cut) mengikuti kontur desain Anda dengan presisi mesin plotter otomatis.",
                 'specs' => "Bahan: Vinyl Susu / Transparan / Chromo\nResolusi Rekomendasi: 300 DPI (Mode CMYK)\nKetahanan: Anti air & tahan suhu dingin\nEstimasi Pengerjaan: 1 hari kerja setelah file siap cetak",
@@ -167,6 +168,7 @@ class DatabaseSeeder extends Seeder
                 [
                     'category_id' => $categories[$item['cat']]->id,
                     'name' => $item['name'],
+                    'images' => ['/images/products/image.png'],
                     'unit' => $item['unit'],
                     'description' => $item['desc'],
                     'lead_time_days' => 1,

@@ -7,7 +7,7 @@
 
     <div class="flex flex-col lg:flex-row gap-6">
         {{-- Desktop Filter Sidebar --}}
-        <aside class="hidden lg:block w-64 shrink-0 space-y-5 bg-white border border-[#E5E5E5] rounded-2xl p-5 self-start">
+        <aside class="hidden lg:block w-64 shrink-0 space-y-5 bg-white border border-[#E5E5E5] rounded-xl p-5 self-start">
             <div class="flex items-center justify-between">
                 <h2 class="text-base font-bold text-[#212121]">Filter Produk</h2>
                 <button type="button" wire:click="resetFilters" class="text-xs font-semibold text-[#EE4D2D] hover:underline cursor-pointer">Hapus semua</button>
@@ -50,7 +50,7 @@
 
         {{-- Main Product Area --}}
         <div class="flex-1 space-y-5">
-            <div class="bg-white border border-[#E5E5E5] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-white border border-[#E5E5E5] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <button type="button" @click="drawerOpen = true"
                         class="lg:hidden h-10 px-3.5 rounded-xl border border-[#E5E5E5] text-sm font-medium text-[#212121] flex items-center gap-2">
@@ -85,7 +85,7 @@
                     </div>
                 </div>
             @else
-                <div class="bg-white border border-[#E5E5E5] rounded-2xl p-12 text-center space-y-3">
+                <div class="bg-white border border-[#E5E5E5] rounded-xl p-12 text-center space-y-3">
                     <div class="text-base font-semibold text-[#212121]">Produk tidak ditemukan</div>
                     <p class="text-sm text-[#757575]">Coba hapus beberapa filter atau ubah kata kunci pencarian.</p>
                     <button type="button" wire:click="resetFilters"

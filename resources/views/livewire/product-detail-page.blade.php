@@ -10,7 +10,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {{-- Left Column: Gallery + Tabs (Sticky on desktop) --}}
         <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
-            <div class="bg-[#F5F5F4] rounded-2xl p-4 sm:p-6 border border-[#E5E5E5]">
+            <div class="bg-[#F5F5F4] rounded-xl p-4 sm:p-6 border border-[#E5E5E5]">
                 <div class="aspect-square bg-white rounded-xl overflow-hidden border border-[#E5E5E5]">
                     @php
                         $images = $product->images ?: [null];
@@ -35,7 +35,7 @@
                 @endif
             </div>
 
-            <div class="bg-white border border-[#E5E5E5] rounded-2xl p-5 space-y-4">
+            <div class="bg-white border border-[#E5E5E5] rounded-xl p-5 space-y-4">
                 <div class="flex gap-5 border-b border-[#E5E5E5]">
                     <button type="button" wire:click="$set('activeTab', 'rincian')"
                         class="pb-3 text-sm cursor-pointer border-b-2 {{ $activeTab === 'rincian' ? 'border-[#EE4D2D] text-[#EE4D2D] font-semibold' : 'border-transparent text-[#757575] font-medium' }}">
@@ -59,7 +59,7 @@
 
         {{-- Right Column: Configurator + Tiers + Upload + Breakdown --}}
         <div class="lg:col-span-7 space-y-5">
-            <div class="bg-white border border-[#E5E5E5] rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="bg-white border border-[#E5E5E5] rounded-xl p-5 sm:p-6 space-y-5">
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                     <span class="px-2.5 py-1 rounded-full bg-[#F3F4F6] text-[#212121] font-medium">{{ $product->formattedSold() }} Terjual</span>
                     <span class="px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] font-semibold">Pengerjaan {{ $product->lead_time_days }} hari</span>
@@ -241,18 +241,24 @@
                     </div>
                 @endif
 
-                <div class="flex flex-wrap items-center gap-3 pt-1">
+                <div class="grid grid-cols-[44px_44px_1fr] items-center gap-2 pt-1">
                     <button type="button" wire:click="addToCart(false)" @disabled(! $variant)
-                        class="h-11 px-5 rounded-xl border border-[#E5E5E5] hover:border-[#EE4D2D] text-sm font-semibold text-[#212121] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-[#E5E5E5]">
-                        + Keranjang
+                        aria-label="Tambah ke keranjang" title="Tambah ke keranjang"
+                         class="h-11 w-11 rounded-xl border border-[#D4D7D4] hover:border-[#EE4D2D] text-[#383D48] inline-flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </button>
-                    <button type="button" wire:click="addToCart(true)" @disabled(! $variant)
+                    <a href="https://wa.me/{{ config('forit.sales_wa') }}?text={{ urlencode('Halo ForIT, saya mau tanya produk: ' . $product->name) }}"
+                         target="_blank" rel="noopener" aria-label="Tanya Admin via WhatsApp" title="Tanya Admin via WhatsApp"
+                         class="h-11 w-11 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white inline-flex items-center justify-center">
+                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 00-8.49 15.22L2 22l4.9-1.48A9.97 9.97 0 1012.03 2z"/></svg>
+                     </a>
+                     <button type="button" wire:click="addToCart(true)" @disabled(! $variant)
                         class="flex-1 min-w-[160px] h-11 px-6 rounded-xl bg-[#EE4D2D] hover:bg-[#D73B1C] text-white text-[15px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                         Beli Sekarang
                     </button>
                     <a href="https://wa.me/{{ config('forit.sales_wa') }}?text={{ urlencode('Halo ForIT, saya mau tanya produk: ' . $product->name) }}"
                         target="_blank" rel="noopener"
-                        class="h-11 px-4 rounded-xl bg-[#DCFCE7] border border-[#BBF7D0] text-[#15803D] text-sm font-semibold inline-flex items-center">
+                        class="hidden"
                         Tanya Admin
                     </a>
                 </div>

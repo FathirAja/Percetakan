@@ -5,7 +5,7 @@
         <span class="text-[#212121] font-medium">Lacak Pesanan</span>
     </div>
 
-    <div class="bg-white border border-[#E5E5E5] rounded-2xl p-6 space-y-4">
+    <div class="bg-white border border-[#E5E5E5] rounded-xl p-6 space-y-4">
         <div>
             <h1 class="text-xl sm:text-2xl font-bold text-[#212121]">Lacak Pesanan</h1>
             <p class="text-sm text-[#757575] mt-1">Masukkan kode pesanan (contoh: <strong class="text-[#212121]">FIT-20261214-0842</strong>).</p>
@@ -44,7 +44,7 @@
             if ($currentIndex === false) { $currentIndex = 0; }
         @endphp
 
-        <div class="bg-white border border-[#E5E5E5] rounded-2xl p-6 space-y-6">
+        <div class="bg-white border border-[#E5E5E5] rounded-xl p-6 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#F3F4F6] pb-4">
                 <div>
                     <div class="text-xs text-[#757575]">Kode Pesanan</div>

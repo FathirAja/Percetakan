@@ -2,7 +2,7 @@
     <form wire:submit="placeOrder" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {{-- Left Column: Guest/Customer Form & Courier --}}
         <div class="lg:col-span-7 space-y-5">
-            <div class="bg-white border border-[#E5E5E5] rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="bg-white border border-[#E5E5E5] rounded-xl p-5 sm:p-6 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-bold text-[#212121]">Data Penerima & Alamat</h2>
                     @guest
@@ -58,7 +58,7 @@
                 </div>
             </div>
 
-            <div class="bg-white border border-[#E5E5E5] rounded-2xl p-5 sm:p-6 space-y-3">
+            <div class="bg-white border border-[#E5E5E5] rounded-xl p-5 sm:p-6 space-y-3">
                 <h2 class="text-lg font-bold text-[#212121]">Pilih Pengiriman</h2>
                 @foreach($couriers as $key => $c)
                     <label class="flex items-center justify-between p-3.5 rounded-xl border cursor-pointer {{ $courier_key === $key ? 'border-[#EE4D2D] bg-[#FFF1EC]' : 'border-[#E5E5E5]' }}">
@@ -75,7 +75,7 @@
         </div>
 
         {{-- Right Column: Sticky Summary --}}
-        <aside class="lg:col-span-5 bg-white border border-[#E5E5E5] rounded-2xl p-5 space-y-4 lg:sticky lg:top-20">
+        <aside class="lg:col-span-5 bg-white border border-[#E5E5E5] rounded-xl p-5 space-y-4 lg:sticky lg:top-20">
             <h2 class="text-base font-bold text-[#212121]">Ringkasan Pesanan</h2>
 
             <div class="divide-y divide-[#F3F4F6]">
