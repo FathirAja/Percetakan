@@ -18,8 +18,8 @@
         }"
         x-init="init()">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div class="lg:col-span-6 p-6 sm:p-10 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-center md:items-stretch lg:items-center">
+            <div class="lg:col-span-6 md:col-span-6 p-6 sm:p-10 space-y-4">
                 <span class="inline-flex items-center px-3 py-1 rounded-md bg-[#F44336] text-white text-[11px] font-bold tracking-wide">
                     Cetak untuk bisnis yang bergerak
                 </span>
@@ -43,19 +43,19 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[340px] relative">
+            <div class="hidden md:block lg:col-span-6 md:col-span-6 h-64 sm:h-80 md:h-auto md:min-h-[340px] lg:h-[340px] relative">
                 @foreach($heroSlides as $idx => $src)
                     <img src="{{ $src }}" alt="Contoh hasil cetak ForIT" width="800" height="600"
                          @if($idx === 0) fetchpriority="high" @else loading="lazy" @endif
                         x-show="i === {{ $idx }}" x-transition.opacity.duration.500ms
                         class="absolute inset-0 w-full h-full object-cover object-center">
                 @endforeach
-                <div class="absolute inset-0 bg-gradient-to-r from-[#383D48] via-[#383D48]/25 to-transparent lg:block hidden"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#383D48] via-[#383D48]/25 to-transparent md:block hidden md:-left-[2px] md:-right-[2px]"></div>
             </div>
         </div>
 
         @if($heroSlides->count() > 1)
-            <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5">
+            <div class="hidden md:flex absolute bottom-4 left-0 right-0 justify-center gap-1.5">
                 @foreach($heroSlides as $idx => $src)
                     <button type="button" @click="go({{ $idx }})" aria-label="Slide {{ $idx + 1 }}"
                         class="w-1.5 h-1.5 rounded-full transition cursor-pointer"
@@ -66,7 +66,7 @@
     </section>
 
     {{-- SERVICE PROMISES: concrete buying signals, not decorative statistics. --}}
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <section class="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         @foreach([
             ['Kualitas Terjamin', 'Cetak ulang gratis jika hasil meleset', 'bg-[#DCFCE7] text-[#16A34A]', 'check'],
             ['Harga Bersaing', 'Diskon grosir otomatis di kalkulator', 'bg-[#FFEDD5] text-[#EA580C]', 'tag'],

@@ -7,7 +7,12 @@
 .phpunit.result.cache
 .AGENTS.md
 .CLAUDE.md
+AGENTS.md
+CLAUDE.md
 /.agents/
+/.claude/
+/.codex/
+/.opencode/
 /.fleet
 /.idea
 /.nova
